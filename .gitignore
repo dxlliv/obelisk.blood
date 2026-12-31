@@ -1,0 +1,8 @@
+node_modules/
+.blood/
+playwright-report/
+test-results/
+/dist
+.nuxt/
+.output/
+.nuxt-*/

@@ -1,0 +1,59 @@
+{
+  "name": "obelisk-blood",
+  "version": "0.1.0",
+  "description": "Blood-powered pixel isometric rendering inspired by Obelisk.js",
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js"
+    },
+    "./obelisk.wasm": "./src/obelisk.wasm"
+  },
+  "files": [
+    "src",
+    "core",
+    "public/badges",
+    "public/blood/BLOOD-LICENSE.txt",
+    "public/blood/fonts/*-OFL.txt",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md",
+    "README.md"
+  ],
+  "scripts": {
+    "dev": "nuxt dev --host 127.0.0.1 --port 4810",
+    "demo": "npm run dev",
+    "build": "nuxt build",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "build:core": "cd core && blood build obelisk_blood.box_face --release --opt 3 --emit cdylib --target wasm32-unknown-unknown -o ../src/obelisk.wasm",
+    "test": "cd core && blood test && blood check && blood lint && cd .. && node --test tests/*.test.js",
+    "test:e2e": "playwright test",
+    "build:cloudflare": "npm run generate && node scripts/check-site.mjs",
+    "format": "prettier --write app src server scripts tests e2e bench nuxt.config.ts playwright.config.js",
+    "format:check": "prettier --check app src server scripts tests e2e bench nuxt.config.ts playwright.config.js",
+    "bench:webgpu": "node bench/verify-webgpu.mjs",
+    "bench:order": "node bench/voxel-order.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "prettier": "^3.10.3"
+  },
+  "private": false,
+  "dependencies": {
+    "nuxt": "^4.7.1"
+  },
+  "overrides": {
+    "@mapbox/node-pre-gyp": {
+      "tar": "^8.2.3"
+    },
+    "@vercel/nft": {
+      "glob": "^15.0.20"
+    },
+    "minimatch": "^11.0.31"
+  },
+  "engines": {
+    "node": "^22.22.3 || ^24.15.0 || >=26.0.0"
+  }
+}

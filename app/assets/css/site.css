@@ -1,0 +1,667 @@
+/* Obelisk studio and page-specific adaptations to the Blood sheet. */
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: #0a0a0a;
+}
+button,
+select,
+input {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+}
+:root {
+  --red: #dc1f3a;
+  --text: #e5e3e3;
+  --muted: #929092;
+  --line: #343033;
+  --panel: #191819;
+}
+.studio-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  margin: 12px 0;
+}
+.studio-actions button,
+.studio select {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  padding: 7px 10px;
+}
+.studio-actions button:hover,
+.studio select:hover {
+  border-color: var(--red);
+}
+.studio-controls {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+.studio-controls fieldset {
+  margin: 0;
+  border: 1px solid var(--line);
+  min-width: 0;
+  padding: 12px;
+}
+.studio-controls legend {
+  color: var(--red);
+  font-size: 12px;
+  padding: 0 5px;
+}
+.studio-controls label:not(.check) {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px;
+  align-items: center;
+  color: var(--muted);
+  font-size: 12px;
+  margin: 0 0 12px;
+}
+.studio-controls label:last-child {
+  margin-bottom: 0;
+}
+.studio-controls input[type='range'],
+.studio-controls select {
+  grid-column: 1/-1;
+  width: 100%;
+  min-width: 0;
+  accent-color: var(--red);
+}
+.studio-controls input[type='range'] {
+  margin: 0;
+}
+.studio-controls output {
+  color: var(--text);
+}
+.studio-controls .check {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text);
+  margin-top: 8px;
+}
+.studio-controls input[type='checkbox'] {
+  accent-color: var(--red);
+}
+.swatches {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.swatches label {
+  display: flex !important;
+  gap: 4px !important;
+  flex-direction: column;
+  align-items: flex-start !important;
+}
+.swatches input {
+  width: 30px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+@media (max-width: 850px) {
+  .studio-controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 480px) {
+  .studio-controls {
+    grid-template-columns: 1fr;
+  }
+}
+.studio-controls :disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+@media (pointer: coarse) {
+  .studio-controls .check {
+    min-height: 44px;
+  }
+  .studio-controls input[type='checkbox'] {
+    width: 20px;
+    height: 20px;
+  }
+  .swatches label {
+    min-width: 44px;
+    min-height: 44px;
+    cursor: pointer;
+  }
+  .swatches input {
+    width: 44px;
+    height: 34px;
+  }
+  .studio select,
+  .studio-actions button,
+  .tabs button {
+    min-height: 40px;
+  }
+}
+
+.bs-full .studio {
+  min-width: 0;
+}
+.studio canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+  background: #111012;
+}
+#status {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 8px;
+}
+.bs-full .studio-controls fieldset {
+  border: 1px solid var(--line);
+  padding: 12px;
+}
+.bs-full .studio-actions button,
+.bs-full .studio select {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  padding: 7px 10px;
+}
+.bs-full .studio-controls {
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.bs-full .feature-intro p {
+  color: var(--bs-ink-2);
+}
+.bs-full .roadmap-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 20px;
+}
+.bs-full .roadmap-steps li {
+  display: flex;
+  align-items: baseline;
+  gap: 1.5ch;
+}
+.bs-full .step-number,
+.bs-full .roadmap-status {
+  color: var(--bs-red);
+}
+.bs-full .roadmap-status {
+  margin-left: 0.6ch;
+  font-size: 11px;
+  color: var(--bs-ink-2);
+}
+.bs-full .roadmap-steps p {
+  margin: 5px 0 0;
+  color: var(--bs-ink-2);
+}
+.bs-full .bs-sig-link {
+  padding: 12px 24px;
+}
+.bs-full .bs-footer {
+  gap: 12px;
+}
+.bs-full .bs-colophon {
+  margin: 0;
+}
+.bs-full .bs-sig-mark {
+  width: 108px;
+  height: 50px;
+}
+.article {
+  max-width: 760px;
+  padding-block: 80px;
+}
+.article h1 {
+  font-family: var(--bs-wordmark);
+  color: var(--bs-red);
+}
+.article a {
+  color: var(--bs-red);
+}
+/* The Blood tabs use a moving ink line. Keep the selected line visible
+   without requiring the upstream animation runtime. */
+.bs-full .bs-tabs [role='tab'] {
+  position: relative;
+}
+.bs-full .bs-tabs [role='tab'][aria-selected='true']::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--bs-red);
+  filter: url(#bs-stamp-ink);
+}
+
+/* Guide content follows the Blood sheet's band layout. */
+.bs-full .guide-head {
+  padding: clamp(56px, 7vw, 120px) 0 2em;
+}
+.bs-full .guide-head h1 {
+  font-family: var(--bs-wordmark);
+  color: var(--bs-red);
+  font-size: clamp(36px, 6vw, 72px) !important;
+  line-height: 1.1;
+  margin: 0 0 0.4em;
+}
+.bs-full .guide-page .bs-body {
+  min-width: 0;
+  max-width: 72ch;
+}
+.bs-full .guide-page .bs-body a {
+  color: var(--bs-red);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.bs-full .guide-page pre {
+  overflow-x: auto;
+  padding: 1em 1.4em;
+  background: #131211;
+  line-height: var(--bs-lh);
+}
+.bs-full .guide-page p {
+  color: var(--bs-ink-2);
+}
+
+/* Keep the GitHub star and DX signature compact. */
+.bs-full .star-link {
+  --gem: 1.05em;
+}
+.bs-full .bs-sig-mark {
+  width: 84px;
+  height: 39px;
+}
+.bs-full .bs-sig-link {
+  padding: 10px 20px;
+}
+
+/* Range controls have a borderless track. Keyboard focus remains visible. */
+.bs-full .studio-controls input[type='range'] {
+  appearance: none;
+  -webkit-appearance: none;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.bs-full .studio-controls input[type='range']::-webkit-slider-runnable-track {
+  height: 5px;
+  border: 0;
+  border-radius: 4px;
+  background: linear-gradient(
+    to right,
+    var(--red) var(--range-progress, 0%),
+    #d3d0d0 var(--range-progress, 0%)
+  );
+}
+.bs-full .studio-controls input[type='range']::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: -4.5px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--red);
+}
+.bs-full .studio-controls input[type='range']::-moz-range-track {
+  height: 5px;
+  border: 0;
+  border-radius: 4px;
+  background: #d3d0d0;
+}
+.bs-full .studio-controls input[type='range']::-moz-range-progress {
+  height: 5px;
+  border-radius: 4px;
+  background: var(--red);
+}
+.bs-full .studio-controls input[type='range']::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--red);
+}
+.bs-full .studio-controls input[type='range']:focus:not(:focus-visible) {
+  outline: none;
+}
+.bs-full .studio-controls input[type='range']:focus-visible {
+  outline: 1px solid var(--red);
+  outline-offset: 3px;
+}
+.bs-full .studio-controls input[type='range']:disabled {
+  cursor: not-allowed;
+}
+
+/* Keep the sheet's printed grain off the pixel preview. */
+.bs-full .studio canvas {
+  position: relative;
+  z-index: 41;
+}
+
+/* The DX signature and footer links stay legible on the dark sheet. */
+.bs-full .bs-sig-mark {
+  background-color: #fff;
+  opacity: 0.9;
+}
+.bs-full .bs-sig-link:hover .bs-sig-mark {
+  opacity: 1;
+}
+.bs-full .bs-colophon,
+.bs-full .bs-colophon a {
+  color: #e5e3e3;
+}
+.bs-full .bs-colophon a:hover {
+  color: #fff;
+}
+
+/* Interior pages use the same wordmark and spacing as the home page. */
+.bs-full .interior-head {
+  padding: clamp(56px, 7vw, 120px) 0 clamp(32px, 4vw, 64px);
+}
+.bs-full .interior-head .bs-lockup {
+  --bs-cap: 36px;
+  width: fit-content;
+}
+.bs-full .interior-title {
+  margin-top: clamp(30px, 4vw, 60px);
+}
+.bs-full .interior-title h1 {
+  font-family: var(--bs-wordmark);
+  font-size: clamp(38px, 6vw, 72px) !important;
+  line-height: 1.05;
+  color: #f0eeee;
+  margin: 0 0 0.3em;
+}
+.bs-full .interior-title p {
+  color: var(--bs-ink-2);
+}
+.bs-full .guide-page .bs-body a,
+.bs-full .text-link {
+  color: #ff526d !important;
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+.bs-full .guide-page .bs-body a:hover,
+.bs-full .text-link:hover {
+  color: #fff !important;
+}
+.bs-full .release-notes h3 {
+  color: #eee;
+  margin: 1.4em 0 0.3em;
+}
+.bs-full .release-notes h3:first-child {
+  margin-top: 0;
+}
+.bs-full .code-block {
+  background: #151416;
+  border: 1px solid #373236 !important;
+  margin: 1.1em 0;
+}
+.bs-full .code-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5em 1em;
+  color: #aaa;
+  border-bottom: 1px solid #373236 !important;
+  font-size: 12px;
+}
+.bs-full .code-bar button {
+  background: transparent;
+  color: #ff526d;
+  border: 0;
+}
+.bs-full .code-block pre {
+  margin: 0;
+  padding: 1em 0;
+  background: transparent;
+  overflow: auto;
+}
+.bs-full .code-line {
+  display: flex;
+  min-height: 1.65em;
+}
+.bs-full .line-number {
+  flex: 0 0 3.4em;
+  text-align: right;
+  padding-right: 1.2em;
+  color: #777;
+  user-select: none;
+}
+.bs-full .line-source {
+  white-space: pre;
+  padding-right: 1em;
+  color: #e5e3e3;
+}
+.bs-full .line-source .keyword {
+  color: #ff6684;
+}
+.bs-full .line-source .string {
+  color: #9de48a;
+}
+.bs-full .line-source .number {
+  color: #f4d18c;
+}
+.bs-full .line-source .type {
+  color: #79ceff;
+}
+.bs-full .line-source .comment {
+  color: #999;
+}
+.bs-full .bs-sig-mark {
+  width: 68px;
+  height: 32px;
+  opacity: 0.72;
+}
+.bs-full .bs-colophon {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.45em 0.9em;
+}
+.bs-full .footer-item {
+  display: inline-flex;
+  gap: 0.5em;
+  align-items: baseline;
+}
+.bs-full .footer-item > span {
+  color: #777;
+}
+.bs-full .bs-colophon,
+.bs-full .bs-colophon a {
+  color: #aaa;
+}
+.bs-full .bs-colophon a:hover {
+  color: #fff;
+}
+
+.bs-full .bench-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 1em;
+}
+.bs-full .bench-controls label {
+  display: grid;
+  gap: 0.4em;
+  color: #aaa;
+}
+.bs-full .bench-controls select,
+.bs-full .bench-controls button {
+  background: #1d1b1e;
+  color: #eee;
+  border: 1px solid #484047 !important;
+  padding: 0.55em 0.9em;
+}
+.bs-full .bench-controls button:hover {
+  border-color: var(--bs-red) !important;
+}
+.bs-full .bench-results strong {
+  color: #eee;
+}
+.bs-full .bench-previews {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1em;
+}
+.bs-full .bench-previews figure {
+  margin: 0;
+  min-width: 0;
+}
+.bs-full .bench-previews canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #000;
+  image-rendering: pixelated;
+}
+.bs-full .bench-previews figcaption {
+  color: #aaa;
+  font-size: 12px;
+  margin-top: 0.5em;
+}
+@media (max-width: 600px) {
+  .bs-full .bench-previews {
+    grid-template-columns: 1fr;
+  }
+}
+
+.bs-full .guide-page .bs-body :not(pre) > code {
+  color: #edb9c3;
+  background: #251b20;
+  padding: 0.1em 0.3em;
+  overflow-wrap: anywhere;
+}
+
+/* Let prose wrap at word boundaries without balancing short final lines. */
+.bs-full.rd-page :is(.bs-rail, .bs-body, .roadmap-steps) p {
+  text-wrap: pretty;
+  word-break: normal;
+  overflow-wrap: normal;
+}
+.bs-full .roadmap-steps li > div {
+  min-width: 0;
+}
+.bs-full .roadmap-status {
+  display: inline-block;
+  margin-left: 0.8ch;
+}
+
+/* Balance the short studio description across the available lines. */
+.bs-full.rd-page .feature-intro > p {
+  text-wrap: balance;
+  word-break: normal;
+  overflow-wrap: normal;
+}
+.bs-full .studio-actions {
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.bs-full .studio-actions button {
+  min-height: 36px;
+  line-height: 1.4;
+}
+
+/* Keep the renderer status and actions together immediately below the canvas. */
+.bs-full .studio-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin: 6px 0 10px;
+}
+.bs-full .studio-toolbar #status {
+  margin: 0;
+  flex: 1 1 210px;
+}
+.bs-full .studio-toolbar .studio-actions {
+  margin: 0;
+  gap: 6px;
+}
+.bs-full .studio-toolbar .studio-actions button {
+  min-height: 30px;
+  padding: 4px 9px;
+}
+@media (pointer: coarse) {
+  .bs-full .studio-toolbar .studio-actions button {
+    min-height: 44px;
+  }
+}
+
+.bs-full.rd-page .roadmap-steps p {
+  max-width: 72ch;
+  text-wrap: balance;
+}
+
+.bs-full .studio-display {
+  display: grid;
+  gap: 6px;
+  margin-top: 18px;
+}
+.bs-full .studio-display > span {
+  color: var(--muted);
+  font-size: 12px;
+}
+.bs-full .studio-display .check {
+  margin: 0;
+  min-height: 24px;
+}
+@media (pointer: coarse) {
+  .bs-full .studio-display .check {
+    min-height: 44px;
+  }
+}
+
+/* Shared spacing for documentation, release notes and benchmarks. */
+.bs-full.rd-page .interior-head {
+  padding: clamp(72px, 9vw, 144px) 0 clamp(32px, 4vw, 64px);
+}
+.bs-full.rd-page .interior-title {
+  margin-top: clamp(40px, 5vw, 80px);
+}
+.bs-full.rd-page .interior-title h1 {
+  margin-bottom: 0.28em;
+}
+.bs-full.rd-page .interior-title p {
+  margin: 0;
+  max-width: 62ch;
+  line-height: 1.7;
+  text-wrap: balance;
+}
+.bs-full.rd-page .guide-page .bs-band {
+  padding-block: clamp(40px, 5vw, 80px);
+}
+.bs-full.rd-page .guide-page .bs-body > p,
+.bs-full.rd-page .release-notes > p {
+  line-height: 1.75;
+}
+.bs-full.rd-page .guide-page .code-block {
+  margin-block: 1.5em;
+}
+.bs-full.rd-page .release-notes h3 {
+  margin-top: 1.8em;
+}
+.bs-full.rd-page .release-notes h3:first-child {
+  margin-top: 0;
+}
+@media (max-width: 600px) {
+  .bs-full.rd-page .interior-head {
+    padding-top: 72px;
+  }
+}

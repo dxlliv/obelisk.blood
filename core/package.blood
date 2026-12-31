@@ -1,0 +1,13 @@
+Package {
+    name: "obelisk_blood"
+    version: "0.1.0"
+    ffi: Ffi {
+        symbols: [
+            "obelisk_box_face",
+            "obelisk_box_span",
+            "obelisk_project_x",
+            "obelisk_project_y",
+            "obelisk_triangle_contains"
+        ]
+    }
+}

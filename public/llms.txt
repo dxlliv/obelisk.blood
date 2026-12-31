@@ -1,0 +1,19 @@
+# Obelisk Blood
+
+A pixel-isometric renderer with a Blood WebAssembly geometry core, a JavaScript browser adapter and a Nuxt studio.
+
+- [Source repository](https://github.com/dxlliv/obelisk.blood)
+- [README](https://github.com/dxlliv/obelisk.blood/blob/main/README.md)
+- [Agent instructions](https://github.com/dxlliv/obelisk.blood/blob/main/AGENTS.md)
+- [Blood core](https://github.com/dxlliv/obelisk.blood/tree/main/core)
+- [License](https://github.com/dxlliv/obelisk.blood/blob/main/LICENSE)
+
+## Site
+
+- [Documentation](/docs)
+- [Changelog](/changelog)
+- [Benchmarks](/benchmarks)
+
+## Status
+
+Early preview. Full Obelisk.js API compatibility and pixel parity remain in progress. Canvas 2D is the default presentation path. WebGPU presentation is opt-in.
