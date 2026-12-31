@@ -562,6 +562,13 @@ button {
 }
 
 /* Balance the short studio description across the available lines. */
+@media (min-width: 1025px) {
+  .bs-full .feature:has(#studio-title) > .feature-intro {
+    position: sticky;
+    top: max(24px, env(safe-area-inset-top, 0px));
+    align-self: start;
+  }
+}
 .bs-full.rd-page .feature-intro > p {
   text-wrap: balance;
   word-break: normal;
