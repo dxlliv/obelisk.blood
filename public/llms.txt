@@ -10,9 +10,9 @@ A pixel-isometric renderer with a Blood WebAssembly geometry core, a JavaScript 
 
 ## Site
 
-- [Documentation](/docs)
-- [Changelog](/changelog)
-- [Benchmarks](/benchmarks)
+- [Documentation](https://dxlliv.github.io/obelisk.blood/docs)
+- [Changelog](https://dxlliv.github.io/obelisk.blood/changelog)
+- [Benchmarks](https://dxlliv.github.io/obelisk.blood/benchmarks)
 
 ## Status
 

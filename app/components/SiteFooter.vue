@@ -1,3 +1,7 @@
+<script setup>
+const llmsUrl = useRuntimeConfig().app.baseURL + 'llms.txt'
+</script>
+
 <template>
   <footer class="bs-footer">
     <div class="bs-copyright">
@@ -17,7 +21,7 @@
           ><a href="https://github.com/dxlliv/obelisk.blood">github</a></span
         >
         <span class="footer-item"
-          ><span aria-hidden="true">·</span><a href="/llms.txt">llms.txt</a></span
+          ><span aria-hidden="true">·</span><a :href="llmsUrl">llms.txt</a></span
         >
       </p>
     </div>

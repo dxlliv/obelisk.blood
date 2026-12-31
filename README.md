@@ -1,14 +1,10 @@
 # Obelisk Blood
 
-[![MIT license](public/badges/mit.svg)](LICENSE)
-[![Blood / WebAssembly](public/badges/blood-wasm.svg)](core/)
-[![Nuxt](public/badges/nuxt.svg)](app/)
-
 A pixel-isometric renderer implemented with a Blood WebAssembly geometry core and a browser adapter. The documentation and interactive Obelisk Studio are built with Nuxt 4 and Vue.
 
-[Live demo and documentation](https://obelisk-blood.pages.dev)
+[Live demo and documentation](https://dxlliv.github.io/obelisk.blood/)
 
-[![Obelisk Studio preview](public/preview/studio.png)](https://obelisk-blood.pages.dev)
+[![Obelisk Studio preview](public/preview/studio.png)](https://dxlliv.github.io/obelisk.blood/)
 
 ## Local development
 
@@ -80,12 +76,12 @@ For repeatable browser checks, start `npm run dev` and run `npm run bench:webgpu
 npm test
 npx playwright install chromium
 npm run test:e2e
-npm run build:cloudflare
+npm run build:pages
 ```
 
 The full test command requires the Blood CLI. The compiled WASM is included. To rebuild it, run `npm run build:core` with the Blood CLI and wasm32 target installed.
 
-Nuxt generates the static site in `.output/public`. See [DEPLOYMENT.md](./DEPLOYMENT.md) for Cloudflare Pages settings. Set `NUXT_PUBLIC_SITE_URL` to the final public origin before generating the site.
+Nuxt generates the static site in `.output/public`. See [DEPLOYMENT.md](./DEPLOYMENT.md) for GitHub Pages settings.
 
 ## Dependency overrides
 

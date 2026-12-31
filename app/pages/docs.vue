@@ -107,18 +107,18 @@ usePageSeo(
           </div>
         </section>
         <section class="bs-band" id="deploy">
-          <div class="bs-rail"><h2>Cloudflare Pages</h2></div>
+          <div class="bs-rail"><h2>GitHub Pages</h2></div>
           <div class="bs-body">
             <p>
-              Build the static site with <code>npm run build:cloudflare</code>. The output is in
-              <code>.output/public/</code>. Connect the repository in Cloudflare Pages and use that
-              command with <code>.output/public</code> as the output directory.
+              Build the static site with <code>npm run build:pages</code>. The output is in
+              <code>.output/public/</code>. The GitHub Actions workflow publishes it to GitHub Pages
+              when changes are pushed to main.
             </p>
             <p>
-              Branch previews become available after connecting the repository and pushing a branch.
               See the
-              <a href="https://developers.cloudflare.com/pages/get-started/git-integration/"
-                >Cloudflare Git integration guide</a
+              <a
+                href="https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages"
+                >GitHub Pages workflow guide</a
               >.
             </p>
           </div>

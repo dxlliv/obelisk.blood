@@ -14,7 +14,6 @@
   "files": [
     "src",
     "core",
-    "public/badges",
     "public/blood/BLOOD-LICENSE.txt",
     "public/blood/fonts/*-OFL.txt",
     "LICENSE",
@@ -30,7 +29,7 @@
     "build:core": "cd core && blood build obelisk_blood.box_face --release --opt 3 --emit cdylib --target wasm32-unknown-unknown -o ../src/obelisk.wasm",
     "test": "cd core && blood test && blood check && blood lint && cd .. && node --test tests/*.test.js",
     "test:e2e": "playwright test",
-    "build:cloudflare": "nuxt generate --preset static && node scripts/check-site.mjs",
+    "build:pages": "nuxt generate --preset static && node scripts/check-site.mjs",
     "format": "prettier --write app src server scripts tests e2e bench nuxt.config.ts playwright.config.js",
     "format:check": "prettier --check app src server scripts tests e2e bench nuxt.config.ts playwright.config.js",
     "bench:webgpu": "node bench/verify-webgpu.mjs",

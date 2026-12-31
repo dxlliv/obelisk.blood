@@ -7,7 +7,7 @@ The project combines a Blood/WASM geometry core, a JavaScript renderer and a Nux
 - Use Node 24 and npm. Run `npm ci` and `npm run dev` for the site.
 - Run `npm test` with the Blood CLI on PATH. This checks Blood and Node tests.
 - Run `npm run test:e2e` with Chromium installed through Playwright.
-- Run `npm run build:cloudflare` to verify static output. Set `NUXT_PUBLIC_SITE_URL` to the deployment origin for a production build.
+- Run `npm run build:pages` to verify static output. Set `NUXT_APP_BASE_URL` and `NUXT_PUBLIC_SITE_URL` for a project-site production build.
 
 ## Source and contracts
 

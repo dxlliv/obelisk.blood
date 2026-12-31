@@ -1,4 +1,4 @@
-export function mountInk() {
+export function mountInk(baseURL = '/') {
   const controller = new AbortController()
   let disposed = false,
     cleanup = () => {}
@@ -47,7 +47,7 @@ export function mountInk() {
     if (!canvas || !hero || !mark) return
     const gl = canvas.getContext('webgl2', { alpha: false, antialias: false })
     if (!gl) return
-    const response = await fetch('/blood/hero.frag', { signal: controller.signal })
+    const response = await fetch(baseURL + 'blood/hero.frag', { signal: controller.signal })
     if (!response.ok || disposed) return
     function compile(type, source) {
       const shader = gl.createShader(type)

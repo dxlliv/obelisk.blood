@@ -6,4 +6,4 @@ The Blood tests and Node tests cover the geometry core and rasterization. Playwr
 
 The renderer still calculates pixels on the CPU. Canvas 2D is used for presentation by default. WebGPU presentation is available on explicit request. Hardware GPU performance, device-loss recovery and full Obelisk.js pixel parity remain unverified.
 
-Run `npm test`, `npm run test:e2e` and `npm run build:cloudflare` before release.
+Run `npm test`, `npm run test:e2e` and `npm run build:pages` before release.

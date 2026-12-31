@@ -1,6 +1,7 @@
 <script setup>
 import { onMounted, onBeforeUnmount } from 'vue'
 import { palettes } from '../data/palettes.js'
+const baseURL = useRuntimeConfig().app.baseURL
 usePageSeo(
   'Obelisk Blood — Pixel graphics in Blood',
   'Explore Obelisk Blood, a Blood WebAssembly pixel-isometric renderer with an interactive studio, primitives and browser rendering.',
@@ -15,7 +16,7 @@ onMounted(async () => {
     import('../utils/ink.js'),
   ])
   if (disposed) return
-  cleanups = [studio.mountStudio(), setup.mountSetup(), ink.mountInk()]
+  cleanups = [studio.mountStudio(), setup.mountSetup(), ink.mountInk(baseURL)]
 })
 onBeforeUnmount(() => {
   disposed = true

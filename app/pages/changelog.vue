@@ -37,9 +37,7 @@ usePageSeo(
               presentation path, with optional WebGPU support.
             </p>
             <h3>Site</h3>
-            <p>
-              Nuxt documentation, responsive layouts and static generation for Cloudflare Pages.
-            </p>
+            <p>Nuxt documentation, responsive layouts and static generation for GitHub Pages.</p>
             <NuxtLink class="text-link" to="/docs">Read the documentation →</NuxtLink>
           </div>
         </section>
