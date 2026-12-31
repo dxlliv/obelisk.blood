@@ -21,6 +21,6 @@ Connect the intended Git repository in Cloudflare Workers & Pages and select Pag
 - Node version: 24 (24.15 or later)
 - Environment variable `NUXT_PUBLIC_SITE_URL`: the final HTTPS origin, without a path
 
-The default SEO origin is `https://obelisk.blog`, a proposed domain. Set the environment variable to the actual domain before deployment. Cloudflare assigns the pages.dev address after deployment.
+The production site is [obelisk-blood.pages.dev](https://obelisk-blood.pages.dev). Set `NUXT_PUBLIC_SITE_URL` if using a different domain. The build explicitly selects the static Nitro preset so output stays in `.output/public` on Cloudflare Pages.
 
 See the [Cloudflare Git integration guide](https://developers.cloudflare.com/pages/get-started/git-integration/). No deployment is performed by the build command.

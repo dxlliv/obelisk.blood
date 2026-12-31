@@ -6,6 +6,10 @@
 
 A pixel-isometric renderer implemented with a Blood WebAssembly geometry core and a browser adapter. The documentation and interactive Obelisk Studio are built with Nuxt 4 and Vue.
 
+[Live demo and documentation](https://obelisk-blood.pages.dev)
+
+[![Obelisk Studio preview](public/preview/studio.png)](https://obelisk-blood.pages.dev)
+
 ## Local development
 
 Use Node.js 24.15 or later in the 24.x line and npm.
@@ -94,6 +98,4 @@ changes to the renderer or Blood geometry core.
 
 ## License
 
-Obelisk Blood is [MIT licensed](./LICENSE), copyright 2026 dxlliv. The original Obelisk.js attribution belongs to Max Huang and is recorded separately in [Third-party notices](./THIRD_PARTY_NOTICES.md). MIT permits commercial reuse, modification and redistribution when the required notices accompany copies. See the [OSI license text](https://opensource.org/license/mit).
-
-The Blood stylesheet and shader retain their [MIT notice](./public/blood/BLOOD-LICENSE.txt). Bundled fonts have separate SIL OFL notices in [public/blood/fonts](./public/blood/fonts/).
+Obelisk Blood is a Blood port of [Obelisk.js](https://github.com/nosir/obelisk.js), licensed under [MIT](./LICENSE). Copyright © 2026 dxlliv.
